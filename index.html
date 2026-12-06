@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SmartDeal India helps you discover useful products and shopping deals.">
+  <title>SmartDeal India | Smart Shopping</title>
+  <style>
+    :root{--ink:#172033;--muted:#64748b;--brand:#155eef;--bg:#f5f7fb;--card:#fff}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:#fff;border-bottom:1px solid #e5eaf2;position:sticky;top:0}
+    .wrap{max-width:1100px;margin:auto;padding:18px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .logo{font-size:22px;font-weight:800}.logo span{color:var(--brand)}
+    .hero{padding:48px 18px 34px;background:linear-gradient(130deg,#eaf1ff,#fff);text-align:center}
+    h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}.hero p{color:var(--muted);font-size:17px;line-height:1.5;margin:0 auto 22px;max-width:650px}
+    .search{width:min(100%,520px);padding:14px 16px;border:1px solid #cbd5e1;border-radius:12px;font-size:16px}
+    main{max-width:1100px;margin:28px auto;padding:0 18px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+    h2{margin:0 0 6px;font-size:25px}.hint{color:var(--muted);margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .card{background:var(--card);border:1px solid #e5eaf2;border-radius:16px;padding:18px;box-shadow:0 4px 16px #1720330a}
+    .tag{display:inline-block;background:#edf3ff;color:#1749a5;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:700}
+    .emoji{font-size:42px;margin:16px 0 10px}.card h3{margin:0 0 8px}.card p{color:var(--muted);line-height:1.45;min-height:44px}
+    .btn{display:inline-block;text-decoration:none;background:var(--brand);color:#fff;padding:11px 15px;border-radius:10px;font-weight:700}
+    .btn.disabled{background:#94a3b8;cursor:not-allowed}
+    .notice{margin:22px 0;background:#fff8e6;border:1px solid #f5d98c;padding:14px;border-radius:12px;color:#75520a;line-height:1.45}
+    footer{text-align:center;color:var(--muted);padding:28px 18px;font-size:13px}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="logo">SmartDeal <span>India</span></div><strong>Smart shopping starts here</strong></div></header>
+<section class="hero">
+  <h1>Find deals. Shop smarter.</h1>
+  <p>Discover useful products and compare shopping options. We are building a simple place to help Indian shoppers make informed choices.</p>
+  <input class="search" id="search" type="search" placeholder="Search products or categories..." aria-label="Search products">
+</section>
+<main>
+  <div class="section-head"><div><h2>Popular categories</h2><p class="hint">Explore products by category</p></div></div>
+  <div class="grid" id="products">
+    <article class="card" data-search="mobile phones electronics"><span class="tag">Electronics</span><div class="emoji">📱</div><h3>Mobiles & Accessories</h3><p>Phones, chargers, earbuds and useful accessories.</p><a class="btn disabled" href="#" aria-disabled="true">Deals coming soon</a></article>
+    <article class="card" data-search="home kitchen appliances"><span class="tag">Home</span><div class="emoji">🏠</div><h3>Home & Kitchen</h3><p>Everyday appliances and practical home products.</p><a class="btn disabled" href="#" aria-disabled="true">Deals coming soon</a></article>
+    <article class="card" data-search="fashion clothing shoes"><span class="tag">Fashion</span><div class="emoji">👟</div><h3>Fashion & Lifestyle</h3><p>Clothing, footwear and daily lifestyle essentials.</p><a class="btn disabled" href="#" aria-disabled="true">Deals coming soon</a></article>
+    <article class="card" data-search="computer laptop accessories"><span class="tag">Tech</span><div class="emoji">💻</div><h3>Computers & Tech</h3><p>Laptops, keyboards and useful tech accessories.</p><a class="btn disabled" href="#" aria-disabled="true">Deals coming soon</a></article>
+  </div>
+  <div class="notice"><strong>Affiliate disclosure:</strong> Some links on this website may be affiliate links. If you buy through them, we may earn a commission at no extra cost to you. Product offers and prices can change; check the retailer's page before purchasing.</div>
+</main>
+<footer>© 2026 SmartDeal India · Independent product discovery website</footer>
+<script>
+  const search = document.getElementById('search');
+  const cards = [...document.querySelectorAll('.card')];
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    cards.forEach(card => card.hidden = !((card.innerText + ' ' + card.dataset.search).toLowerCase().includes(q)));
+  });
+</script>
+</body>
+</html>
