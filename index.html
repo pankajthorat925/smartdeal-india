@@ -46,4 +46,15 @@ main{max-width:1100px;margin:34px auto;padding:0 20px}.section-head{margin-botto
 <script>
 const search=document.getElementById('search'),cards=[...document.querySelectorAll('.card')],empty=document.getElementById('empty');
 search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const ok=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.style.display=ok?'flex':'none';if(ok)shown++;});empty.style.display=shown?'none':'block';});
-</script></body></html>
+</script><!-- SMARTDEAL:START -->
+<h2>Latest Deals</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px">
+
+    <div style="border:1px solid #ddd;padding:15px;border-radius:12px">
+      <h3>Portronics Luxcell Stride 10K Power Bank</h3>
+      <p>Check latest price on Amazon</p>
+      <a href="https://link.amazon/B0dRO0jGs" target="_blank" rel="nofollow sponsored">
+        View Deal
+      </a>
+    </div>
+    </div><!-- SMARTDEAL:END --></body></html>
